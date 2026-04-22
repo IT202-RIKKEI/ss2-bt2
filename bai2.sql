@@ -1,0 +1,11 @@
+USE dtb_ss2 ;
+
+DROP TABLE IF EXISTS customers ;
+
+CREATE TABLE customers (
+    customerId INT AUTO_INCREMENT PRIMARY KEY,
+    fullName VARCHAR(100) NOT NULL ,
+    email VARCHAR(255) UNIQUE NOT NULL ,
+    age TINYINT CHECK(age > 0 AND age < 150),
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
